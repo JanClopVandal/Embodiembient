@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Embodiembient — A/V Live by Konstruktor & Kamil Kalektika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0a0c;
+    --bg-2:      #111114;
+    --ink:       #e8ebef;
+    --ink-dim:   #8a8f98;
+    --ink-mute:  #55595f;
+    --rule:      #23262b;
+    --accent:    #a8b9cf;
+    --accent-2:  #e06b4d;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; letter-spacing: 0.02em; }
+  .up   { text-transform: uppercase; letter-spacing: 0.14em; }
+
+  /* ─── hero: clean photo, no overlay ──────────────────── */
+  .hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 460;
+    min-height: 360px;
+    background: #000;
+    overflow: hidden;
+  }
+  .hero img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* ─── title block ────────────────────────────────────── */
+  .title-block {
+    padding: 120px 80px 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 80px;
+    align-items: end;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-family: "Sora";
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    color: var(--accent);
+    font-size: clamp(54px, 10.2vw, 200px);
+    line-height: 0.88;
+  }
+  .title-block .by {
+    font-family: "Sora";
+    font-weight: 400;
+    color: var(--ink-dim);
+    font-size: clamp(14px, 1vw, 16px);
+    letter-spacing: 0.02em;
+    text-align: right;
+    line-height: 1.7;
+  }
+  .title-block .by b { color: var(--ink); font-weight: 500; }
+
+  /* ─── credits strip ──────────────────────────────────── */
+  .credits-block {
+    padding: 40px 80px 120px;
+    display: grid;
+    grid-template-columns: 1fr minmax(460px, 1fr);
+    gap: 80px;
+    border-top: 1px solid var(--rule);
+  }
+  .credits-block .lede {
+    font-family: "Sora"; font-weight: 300;
+    font-size: clamp(20px, 1.9vw, 28px);
+    line-height: 1.45; letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 22ch;
+    text-wrap: pretty;
+  }
+  .credits-block .lede b { font-weight: 500; color: var(--accent); }
+
+  .credits {
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    color: var(--ink-dim);
+    align-self: center;
+  }
+  .credits .row {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 6px 0;
+    white-space: nowrap;
+  }
+  .credits .row .k { color: var(--ink-dim); }
+  .credits .row .d { flex: 1; min-width: 20px; border-bottom: 1px dotted rgba(255,255,255,0.24); transform: translateY(-3px); }
+  .credits .row .v { color: var(--ink); }
+
+  /* ─── section label ──────────────────────────────────── */
+  .sec {
+    padding: 120px 80px;
+    border-top: 1px solid var(--rule);
+  }
+  .sec-head {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    align-items: baseline;
+    margin-bottom: 60px;
+  }
+  .sec-head .idx {
+    font-family: "JetBrains Mono"; font-size: 11px; color: var(--ink-dim);
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+    text-transform: uppercase;
+  }
+  .sec-head .idx .num { color: var(--accent-2); display: block; font-size: 12px; margin-bottom: 4px; }
+  .sec-head h3 {
+    margin: 0;
+    font-family: "Sora"; font-weight: 400;
+    font-size: clamp(28px, 3vw, 48px);
+    letter-spacing: -0.025em; line-height: 1.05;
+    max-width: 22ch;
+    color: var(--ink);
+  }
+  .sec-head h3 em { color: var(--accent); font-style: normal; }
+
+  /* ─── video ──────────────────────────────────────────── */
+  .video-frame {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1400px;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--rule);
+    background: #000;
+    overflow: hidden;
+  }
+  .video-frame iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+  .video-caption {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1400px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "JetBrains Mono"; font-size: 11px; color: var(--ink-dim);
+    padding-top: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .video-caption b { color: var(--ink); font-weight: 500; }
+
+  /* ─── soundcloud ─────────────────────────────────────── */
+  .sc-frame {
+    margin: 60px auto 0;
+    max-width: 1400px;
+    border: 1px solid var(--rule);
+    background: var(--bg-2);
+    overflow: hidden;
+  }
+  .sc-frame iframe { display: block; width: 100%; height: 300px; border: 0; }
+  .sc-caption {
+    margin: 0 auto;
+    max-width: 1400px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "JetBrains Mono"; font-size: 11px; color: var(--ink-dim);
+    padding-top: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .sc-caption a { color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 1px; transition: border-color 0.2s, color 0.2s; }
+  .sc-caption a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ─── artists ────────────────────────────────────────── */
+  .artists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1400px;
+  }
+  .artist {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .artist .portrait {
+    width: 260px; height: 260px;
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+  .artist .portrait img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.1) contrast(1.05);
+    transition: filter 0.5s;
+  }
+  .artist:hover .portrait img { filter: grayscale(0) contrast(1.05); }
+  .artist .body {
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .artist .role {
+    font-family: "JetBrains Mono"; font-size: 10px;
+    color: var(--accent-2);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .artist h4 {
+    margin: 0;
+    font-family: "Sora"; font-weight: 500;
+    font-size: clamp(28px, 2.8vw, 42px);
+    letter-spacing: -0.025em; line-height: 1.0;
+    color: var(--ink);
+  }
+  .artist h4 .alt {
+    display: block;
+    color: var(--ink-dim); font-weight: 300;
+    font-size: 0.52em; letter-spacing: 0;
+    margin-top: 8px;
+  }
+  .artist p.bio {
+    margin: 0;
+    font-family: "Sora"; font-weight: 400;
+    font-size: 16px; line-height: 1.55;
+    color: var(--ink-dim);
+    text-wrap: pretty;
+  }
+  .artist .links {
+    display: flex; gap: 12px;
+    font-family: "JetBrains Mono"; font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .artist .links a {
+    color: var(--ink);
+    padding: 12px 22px;
+    border: 1px solid var(--rule);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .artist .links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(168, 185, 207, 0.04);
+  }
+  .artist .links a .arrow { color: var(--ink-mute); transition: transform 0.2s, color 0.2s; font-size: 13px; }
+  .artist .links a:hover .arrow { transform: translate(2px, -2px); color: var(--accent); }
+
+  /* ─── gallery ────────────────────────────────────────── */
+  .gallery {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .gallery figure { margin: 0; position: relative; overflow: hidden; background: var(--bg-2); }
+  .gallery figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.6,.2,1); }
+  .gallery figure:hover img { transform: scale(1.03); }
+  .g-wide  { grid-column: span 12; aspect-ratio: 16 / 7; }
+  .g-half  { grid-column: span 6; aspect-ratio: 16 / 10; }
+  .g-third { grid-column: span 4; aspect-ratio: 1 / 1; }
+  .g-twothirds { grid-column: span 8; aspect-ratio: 16 / 10; }
+
+  /* ─── footer ─────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 100px 80px 60px;
+    display: grid; grid-template-columns: 200px 1fr 1fr 1fr;
+    gap: 60px;
+    font-family: "JetBrains Mono"; font-size: 12px; color: var(--ink-dim);
+  }
+  footer h5 { margin: 0 0 16px; font-family: "JetBrains Mono"; color: var(--ink-dim); font-weight: 400; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+  footer .col a { display: inline-flex; align-items: center; gap: 6px; padding: 3px 0; color: var(--ink); }
+  footer .col a:hover { color: var(--accent); }
+  footer .col div { color: var(--ink); padding: 3px 0; }
+  footer .bignum {
+    font-family: "Sora"; font-weight: 500; letter-spacing: -0.035em;
+    font-size: clamp(48px, 6.4vw, 110px);
+    line-height: 0.9; color: var(--ink); margin: 0; grid-column: 1 / -1;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--rule);
+    padding-top: 60px;
+    margin-top: 40px;
+  }
+  footer .bignum small { font-family: "JetBrains Mono"; font-size: 11px; color: var(--ink-dim); font-weight: 400; letter-spacing: 0.1em; }
+
+  /* ─── responsive ─────────────────────────────────────── */
+  @media (max-width: 980px) {
+    .title-block { padding: 60px 24px 40px; grid-template-columns: 1fr; gap: 30px; }
+    .title-block .by { text-align: left; }
+    .credits-block { padding: 30px 24px 80px; grid-template-columns: 1fr; gap: 40px; }
+    .sec { padding: 80px 24px; }
+    .sec-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 40px; }
+    .video-frame, .video-caption, .artists, .gallery { margin-left: 0; }
+    .artists { grid-template-columns: 1fr; gap: 50px; }
+    .artist { grid-template-columns: 140px 1fr; gap: 24px; }
+    .artist .portrait { width: 140px; height: 140px; }
+    .g-half, .g-third, .g-twothirds, .g-wide { grid-column: span 12; aspect-ratio: 16/10; }
+    footer { padding: 60px 24px 40px; grid-template-columns: 1fr 1fr; gap: 30px; }
+    footer .bignum { padding-top: 40px; }
+  }
+  @media (max-width: 560px) {
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── 01 · HERO: clean photo ──────────────────────────── -->
+<section class="hero" data-screen-label="01 Cover">
+  <img src="assets/cover-new.png" alt="Embodiembient — scaffolding structure at Fluxus, Baku">
+</section>
+
+<!-- ── title + by line ─────────────────────────────────── -->
+<section class="title-block">
+  <h1>Embodiembient</h1>
+  <div class="by">
+    <div><b>Konstruktor</b></div>
+    <div><b>Kamil Kalektika</b></div>
+    <div style="margin-top: 10px;">A/V Live · Fluxus, Baku · 2025</div>
+  </div>
+</section>
+
+<!-- ── 02 · credits ────────────────────────────────────── -->
+<section class="credits-block">
+  <p class="lede">
+    An audiovisual live between <b>two artists</b> — sound, light and scaffolding as a single instrument.
+  </p>
+  <div class="credits">
+    <div class="row"><span class="k">Art Direction &amp; Production</span><span class="d"></span><span class="v">Kamil Kalektika</span></div>
+    <div class="row"><span class="k">Sound Artist &amp; Cinematography</span><span class="d"></span><span class="v">Konstruktor (Danil Matvienko)</span></div>
+    <div class="row"><span class="k">Light Design &amp; Programming</span><span class="d"></span><span class="v">Kamil Kalektika</span></div>
+    <div class="row"><span class="k">Post-production</span><span class="d"></span><span class="v">Danil Matvienko</span></div>
+    <div class="row"><span class="k">Gallery Coordinator</span><span class="d"></span><span class="v">Gusein Jaleel</span></div>
+    <div class="row"><span class="k">Production Assistant</span><span class="d"></span><span class="v">Heydar Aleskerov</span></div>
+    <div class="row"><span class="k">Place</span><span class="d"></span><span class="v">Fluxus, Baku</span></div>
+  </div>
+</section>
+
+<!-- ── 03 · VIDEO ──────────────────────────────────────── -->
+<section class="sec" data-screen-label="03 Live">
+  <div class="sec-head">
+    <div class="idx">
+      <span class="num">§ 001</span>
+      <span>Live Capture</span>
+    </div>
+  </div>
+
+  <div class="video-frame">
+    <iframe
+      src="https://www.youtube.com/embed/Oruayx6g3vA?si=wcR6OtrwQ6gb0bFW"
+      title="Embodiembient — live capture"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+  <div class="video-caption">
+    <span>Fluxus, Baku · 13·10·2025</span>
+    <span>Cam &amp; Sound · <b>Konstruktor</b></span>
+  </div>
+
+  <div class="sc-frame">
+    <iframe
+      width="100%" height="300" scrolling="no" frameborder="no"
+      allow="autoplay"
+      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2311342520&color=%23a8b9cf&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
+  </div>
+  <div class="sc-caption">
+    <span><a href="https://soundcloud.com/italiandogsrecords" target="_blank" rel="noopener">Italian Dogs Records</a> · <a href="https://soundcloud.com/italiandogsrecords/embodiembient-konstruktor" target="_blank" rel="noopener">Embodiembient :: Konstruktor</a></span>
+    <span>Audio · <b>Konstruktor</b></span>
+  </div>
+</section>
+
+<!-- ── 04 · ARTISTS ────────────────────────────────────── -->
+<section class="sec" data-screen-label="04 Artists">
+  <div class="sec-head">
+    <div class="idx">
+      <span class="num">§ 002</span>
+      <span>Artists</span>
+    </div>
+  </div>
+
+  <div class="artists">
+
+    <article class="artist">
+      <div class="portrait">
+        <img src="assets/konstruktor.png" alt="Portrait of Konstruktor / Danil Matvienko">
+      </div>
+      <div class="body">
+        <span class="role">Sound &amp; Media · Tbilisi</span>
+        <h4>
+          Konstruktor
+          <span class="alt">Danil Matvienko</span>
+        </h4>
+        <p class="bio">
+          Sound and media artist based in Tbilisi. He works at the intersection of audiovisual performance, combining sound, light and visual devices into cohesive live compositions.
+        </p>
+        <div class="links">
+          <a href="https://drive.google.com/file/d/1ZrXcdH_fwBbI87kVYZWseadzH1IU_LIT" target="_blank" rel="noopener">Web <span class="arrow">↗</span></a>
+          <a href="https://www.instagram.com/_konstruktor/" target="_blank" rel="noopener">Instagram <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="artist">
+      <div class="portrait">
+        <img src="assets/kalektika.png" alt="Portrait of Kamil Kalektika">
+      </div>
+      <div class="body">
+        <span class="role">Light &amp; Media · Baku</span>
+        <h4>
+          Kamil Kalektika
+        </h4>
+        <p class="bio">
+          Media artist based in Baku. He integrates sound workflows and sequencers into light control to create synchronized audiovisual environments.
+        </p>
+        <div class="links">
+          <a href="https://kalektika.com/" target="_blank" rel="noopener">Web <span class="arrow">↗</span></a>
+          <a href="https://www.instagram.com/kalektika/" target="_blank" rel="noopener">Instagram <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ── 05 · GALLERY ────────────────────────────────────── -->
+<section class="sec" data-screen-label="05 Documentation">
+  <div class="sec-head">
+    <div class="idx">
+      <span class="num">§ 003</span>
+      <span>Documentation</span>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <figure class="g-wide">
+      <img src="assets/atmosphere-01.png" alt="Artists at work inside the scaffolding" loading="lazy">
+    </figure>
+
+    <figure class="g-twothirds">
+      <img src="assets/atmosphere-03.png" alt="Wide view of scaffold" loading="lazy">
+    </figure>
+    <figure class="g-third">
+      <img src="assets/atmosphere-02.png" alt="Silhouetted artist front of LED frame" loading="lazy">
+    </figure>
+
+    <figure class="g-half">
+      <img src="assets/atmosphere-04.png" alt="Audience member inside the frame" loading="lazy">
+    </figure>
+    <figure class="g-half">
+      <img src="assets/cover.png" alt="Red-lit scaffolding" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer data-screen-label="06 Contact">
+
+  <div class="col">
+    <h5>§ 004 · Contact</h5>
+  </div>
+
+  <div class="col">
+    <h5>Konstruktor</h5>
+    <a href="https://drive.google.com/file/d/1ZrXcdH_fwBbI87kVYZWseadzH1IU_LIT" target="_blank" rel="noopener">Portfolio ↗</a><br>
+    <a href="https://www.instagram.com/_konstruktor/" target="_blank" rel="noopener">@_konstruktor ↗</a>
+  </div>
+
+  <div class="col">
+    <h5>Kamil Kalektika</h5>
+    <a href="https://kalektika.com/" target="_blank" rel="noopener">kalektika.com ↗</a><br>
+    <a href="https://www.instagram.com/kalektika/" target="_blank" rel="noopener">@kalektika ↗</a>
+  </div>
+
+  <div class="col">
+    <h5>Place</h5>
+    <div>Fluxus, Baku</div>
+    <div>13 · 10 · 2025</div>
+  </div>
+
+</footer>
+
+</body>
+</html>
